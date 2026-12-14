@@ -37,7 +37,7 @@ python3 -c "import sys;s=open(sys.argv[1],encoding='utf-8').read();print(len(''.
 | 이전 편 링크 | 있음(첫 글 제외) |
 | 맵시 고지 | 끝 한 줄 + 링크 자리 1개, 본문 중간 앱 설명 0 |
 | 태그 | 13~17개, 시리즈 태그 포함 |
-| 호칭 | `햄`. `아내`, `${SPOUSE_NICKNAME}` 0 |
+| 호칭 | `${COMPANION}`. `아내`, `${SPOUSE_NICKNAME}` 0 |
 
 ## 브런치
 
