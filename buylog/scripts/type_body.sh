@@ -11,7 +11,7 @@ A() { agweb -w "$W" "$@"; }
 LAST='.se-components-wrap .se-component.se-text .se-text-paragraph >> nth=-1'
 
 A show >/dev/null 2>&1
-total=$(wc -l < "$BODY" | tr -d " "); i=0
+total=$(awk 'END{print NR}' "$BODY"); i=0   # 끝 줄바꿈이 없어도 마지막 줄을 센다
 while IFS= read -r line || [ -n "$line" ]; do
   i=$((i+1))
   if [ -n "$line" ] && ! A type --instant "$line" >/dev/null 2>&1; then
@@ -23,11 +23,19 @@ while IFS= read -r line || [ -n "$line" ]; do
       exit 2
     fi
   fi
-  [ "$i" -lt "$total" ] && A press Enter >/dev/null 2>&1
+  if [ "$i" -lt "$total" ] && ! A press Enter >/dev/null 2>&1; then
+    A show >/dev/null 2>&1
+    if ! A press Enter >/dev/null 2>&1; then
+      echo "STOP enter $i/$total: $line"
+      echo "창을 띄운 채로, 마지막 문단 끝에서 Enter 후 $((i+1))번째 줄부터 다시 넣는다." >&2
+      exit 2
+    fi
+  fi
 done < "$BODY"
 
 OUT=$(mktemp)
 A --raw eval '[...document.querySelectorAll(".se-component.se-text .se-text-paragraph")].map(p=>p.innerText.replace(/​/g,"").replace(/\n$/,"")).join("\n")' > "$OUT" 2>/dev/null
-if cmp -s "$BODY" "$OUT"; then echo "SAME $i lines"; rm -f "$OUT"; exit 0; fi
-echo "DIFF (본문 $(wc -l < "$BODY")줄 / 에디터 $(wc -l < "$OUT")줄)"; diff "$BODY" "$OUT" | head -20
-rm -f "$OUT"; exit 1
+EXP=$(mktemp); cat "$BODY" > "$EXP"; [ -n "$(tail -c1 "$BODY")" ] && echo >> "$EXP"   # 끝 줄바꿈 없는 원고도 비교되게
+if cmp -s "$EXP" "$OUT"; then echo "SAME $i lines"; rm -f "$OUT" "$EXP"; exit 0; fi
+echo "DIFF (본문 $(wc -l < "$EXP")줄 / 에디터 $(wc -l < "$OUT")줄)"; diff "$EXP" "$OUT" | head -20
+rm -f "$OUT" "$EXP"; exit 1

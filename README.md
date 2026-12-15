@@ -5,6 +5,7 @@
 | 스킬 | 하는 일 | 부르는 말 |
 |---|---|---|
 | [`buylog`](buylog/SKILL.md) | 「샀습니다.」 구매 후기. 검색어 조사(키워드플래너·데이터랩) → 정보 소싱 → 초안 → 에디터 입력 → 사진·캡션·꾸미기 → 임시저장 | `/buylog`, `<상품명> 샀습니다 블로그` |
+| [`techlog`](techlog/SKILL.md) | 「써 봤습니다.」 기술 체험기. 조사(퍼플렉시티·공식 확인) → 검색어(출시 직후 1개월 일간) → 체험 칸 비운 초안 → 질문으로 체험 메모 → 비교·채점 → 이미지 렌더 → 에디터 임시저장 | `/techlog`, `<서비스명> 써 봤다 블로그` |
 | [`travelogue`](travelogue/SKILL.md) | 여행기. 블로그(일차별), 브런치(장면 에세이), 카페(도시별 엮기) 세 모드 | `/travelogue`, `블로그 N일차`, `브런치 뼈대`, `카페 <도시>` |
 | [`_shared`](_shared/ko-patterns.md) | 한국어 AI 문장 패턴 목록. 두 스킬이 humanizer와 함께 쓴다 | (직접 부르지 않음) |
 
@@ -30,7 +31,7 @@ git clone https://github.com/hozunlee/h2-skill.git ~/h2-skill
 ```
 
 ```bash
-for s in buylog travelogue; do ln -s ~/h2-skill/$s ~/.claude/skills/$s; done
+for s in buylog techlog travelogue; do ln -s ~/h2-skill/$s ~/.claude/skills/$s; done
 ```
 
 ```bash
@@ -47,7 +48,7 @@ cp ~/h2-skill/.env.example ~/h2-skill/.env
 
 | 변수 | 뜻 |
 |---|---|
-| `BLOG_DIR` | 글·사진·조사 파일을 두는 폴더. buylog는 `buying/`, travelogue는 `europe/` 아래를 쓴다 |
+| `BLOG_DIR` | 글·사진·조사 파일을 두는 폴더. buylog는 `buying/`, techlog는 `tech/`, travelogue는 `europe/` 아래를 쓴다 |
 | `SKILLS_DIR` | 이 저장소 경로 |
 | `MAPCY_DOCS_DIR` | travelogue 원문·초안 폴더 |
 | `NAVER_BLOG_ID` | `blog.naver.com/<여기>` |
@@ -75,6 +76,17 @@ buylog/
   scripts/
     kw_xlsx.py             키워드플래너·데이터랩 엑셀을 표로
     type_body.sh           에디터 본문 입력(창 최소화 감지, 실패하면 멈춤, 원고와 비교)
+techlog/
+  SKILL.md                 흐름, 사실 규칙, 산출물 (에디터·문체·스크립트는 buylog를 같이 씀)
+  references/
+    research.md keywords.md 조사, 검색어(1개월 일간)
+    format.md              문체 차이, 원고 틀, 체험 질문
+    compare.md             같은 질문 비교, 후킹·채점
+    images.md              공식 이미지 수집, HTML 렌더
+    editor-extra.md        에디터 보충, 발행글 고치기
+    checklist.md
+  assets/                  thumb.html collage.html
+  scripts/datalab_daily.py 데이터랩 일간 표
 travelogue/
   SKILL.md
   references/              blog.md brunch.md cafe.md voice.md checklist.md editor.md trip.example.md

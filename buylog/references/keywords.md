@@ -18,7 +18,7 @@ agweb -w <슬러그>-kw show && agweb -w <슬러그>-kw ask "네이버 로그인
 
 ```sh
 agweb -w <슬러그>-kw download 'role=button[name="전체 다운로드"]' --filename=<슬러그>-keywordplanner.xlsx --download-dir=${BLOG_DIR}/buying/raw
-python3 -I ~/.agents/skills/buylog/scripts/kw_xlsx.py planner ${BLOG_DIR}/buying/raw/<슬러그>-keywordplanner.xlsx '<관련 정규식>' 45
+python3 -I ${SKILLS_DIR}/buylog/scripts/kw_xlsx.py planner ${BLOG_DIR}/buying/raw/<슬러그>-keywordplanner.xlsx '<관련 정규식>' 45
 ```
 
 - download가 `--download-dir`를 무시하고 현재 폴더에 떨어질 때가 있다. Events의 `downloaded <경로>`를 보고 `raw/`로 옮긴다.
